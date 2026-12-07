@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-display: "Outfit", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #050711;
+    color: #eef2ff;
+    font-family: var(--font-sans);
+    letter-spacing: 0.008em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom sleek dark scrollbar */
+.timmy-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.timmy-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.timmy-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.22);
+  border-radius: 9999px;
+}
+
+.timmy-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.42);
+}
+
+/* Futuristic subtle grid backdrop */
+.timmy-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Streaming cursor glow */
+@keyframes timmy-cursor-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scaleY(0.82);
+  }
+}
+
+.timmy-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #60a5fa 0%, #a78bfa 100%);
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.8), 0 0 18px rgba(139, 92, 246, 0.55);
+  animation: timmy-cursor-pulse 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timmy-cursor {
+    animation: none;
+  }
+}
+
+/* Markdown prose styling for TIMMY answers */
+.timmy-prose {
+  font-size: 0.96875rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+  word-break: break-word;
+}
+
+.timmy-prose > *:first-child {
+  margin-top: 0;
+}
+
+.timmy-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.timmy-prose p {
+  margin: 0.75em 0;
+}
+
+.timmy-prose h1,
+.timmy-prose h2,
+.timmy-prose h3,
+.timmy-prose h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+  margin-top: 1.35em;
+  margin-bottom: 0.5em;
+  line-height: 1.3;
+}
+
+.timmy-prose h1 {
+  font-size: 1.35rem;
+}
+
+.timmy-prose h2 {
+  font-size: 1.175rem;
+}
+
+.timmy-prose h3 {
+  font-size: 1.05rem;
+}
+
+.timmy-prose ul,
+.timmy-prose ol {
+  margin: 0.75em 0;
+  padding-left: 1.45em;
+}
+
+.timmy-prose ul {
+  list-style-type: disc;
+}
+
+.timmy-prose ol {
+  list-style-type: decimal;
+}
+
+.timmy-prose li {
+  margin: 0.35em 0;
+  padding-left: 0.2em;
+}
+
+.timmy-prose li::marker {
+  color: #818cf8;
+}
+
+.timmy-prose strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.timmy-prose a {
+  color: #60a5fa;
+  text-decoration: underline;
+  text-decoration-color: rgba(96, 165, 250, 0.45);
+  text-underline-offset: 3px;
+  transition: color 150ms ease;
+}
+
+.timmy-prose a:hover {
+  color: #a78bfa;
+}
+
+.timmy-prose blockquote {
+  margin: 1em 0;
+  padding: 0.65rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  background: rgba(15, 23, 42, 0.65);
+  color: #cbd5e1;
+}
+
+.timmy-prose hr {
+  margin: 1.25em 0;
+  border: 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.timmy-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.timmy-prose th,
+.timmy-prose td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  text-align: left;
+}
+
+.timmy-prose th {
+  color: #f8fafc;
+  font-weight: 600;
+  background: rgba(30, 41, 59, 0.55);
+}

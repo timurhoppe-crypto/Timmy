@@ -1,0 +1,6 @@
+{
+  "name": "TIMMY",
+  "description": "TIMMY – Deine intelligente, futuristische KI-Webanwendung mit echter Gemini-KI-Anbindung.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
